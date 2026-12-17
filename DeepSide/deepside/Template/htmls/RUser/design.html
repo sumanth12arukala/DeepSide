@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DeepSide | Drug safety insights</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #172b3a;
+            --muted: #647789;
+            --line: #e2eaf0;
+            --brand: #126b69;
+            --brand-dark: #0c5352;
+            --canvas: #f3f7f8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--canvas);
+            color: var(--ink);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .site-header {
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .header-inner {
+            width: min(1120px, calc(100% - 40px));
+            min-height: 76px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #e6f4f2;
+            color: var(--brand);
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .brand-name { font-size: 17px; font-weight: 750; letter-spacing: -.3px; }
+        .brand-caption { margin-top: 3px; color: var(--muted); font-size: 11px; }
+
+        .topnav { display: flex; align-items: center; gap: 8px; }
+        .topnav a {
+            padding: 10px 13px;
+            border-radius: 9px;
+            color: #536879;
+            font-size: 13px;
+            font-weight: 650;
+            text-decoration: none;
+            transition: background .15s ease, color .15s ease;
+        }
+        .topnav a:hover, .topnav a.active { background: #eaf5f3; color: var(--brand-dark); }
+        .mainholder { min-height: calc(100vh - 77px); padding: 40px 20px 64px; }
+
+        @media (max-width: 620px) {
+            .header-inner { width: calc(100% - 28px); min-height: 68px; gap: 10px; }
+            .brand-caption { display: none; }
+            .brand-name { font-size: 15px; }
+            .topnav { gap: 2px; }
+            .topnav a { padding: 9px 8px; font-size: 11px; }
+            .mainholder { padding: 24px 14px 40px; }
+        }
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="{% url 'Predict_Drug_Side_Effect_Type' %}">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span>
+                <span class="brand-name">DeepSide</span>
+                <span class="brand-caption">Drug safety insights</span>
+            </span>
+        </a>
+        <nav class="topnav" aria-label="Main navigation">
+            <a class="{% if request.resolver_match.url_name == 'Predict_Drug_Side_Effect_Type' %}active{% endif %}" href="{% url 'Predict_Drug_Side_Effect_Type' %}">Assessment</a>
+            <a class="{% if request.resolver_match.url_name == 'ViewYourProfile' %}active{% endif %}" href="{% url 'ViewYourProfile' %}">Profile</a>
+            <a href="{% url 'login' %}">Sign out</a>
+        </nav>
+    </div>
+</header>
+<main class="mainholder">
+    {% block userblock %}{% endblock %}
+</main>
+</body>
+</html>

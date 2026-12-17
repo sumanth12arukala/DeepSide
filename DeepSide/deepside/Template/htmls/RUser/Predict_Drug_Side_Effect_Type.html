@@ -1,0 +1,241 @@
+{% extends 'RUser/design.html' %}
+{% block userblock %}
+<style>
+    .assessment { width: min(940px, 100%); margin: 0 auto; }
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #16716d;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 1.15px;
+        text-transform: uppercase;
+    }
+    .eyebrow:before { width: 7px; height: 7px; border-radius: 50%; background: #35a89b; content: ""; }
+    .intro { margin: 0 0 25px; }
+    .intro h1 { margin: 10px 0 8px; color: #193449; font-size: clamp(27px, 4vw, 36px); letter-spacing: -1.1px; }
+    .intro p { max-width: 650px; margin: 0; color: #627587; font-size: 15px; line-height: 1.7; }
+    .panel {
+        margin-top: 20px;
+        padding: 28px;
+        border: 1px solid #e1e9ee;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 8px 26px rgba(27, 55, 74, .045);
+    }
+    .panel-heading { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 23px; }
+    .panel-icon {
+        width: 42px; height: 42px; flex: 0 0 42px;
+        display: grid; place-items: center;
+        border-radius: 12px; background: #eaf5f3; color: #16716d;
+        font-size: 20px; font-weight: 700;
+    }
+    .panel-heading h2 { margin: 1px 0 5px; font-size: 17px; letter-spacing: -.2px; }
+    .panel-heading p { margin: 0; color: #718291; font-size: 13px; line-height: 1.5; }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .field label { display: block; margin-bottom: 7px; color: #30495c; font-size: 12px; font-weight: 700; }
+    .field input {
+        width: 100%; height: 45px; padding: 0 13px;
+        border: 1px solid #d5e0e6; border-radius: 8px; outline: none;
+        background: #fff; color: #20394c; font: inherit; font-size: 14px;
+        transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .field input::placeholder { color: #9aa8b2; }
+    .field input:focus { border-color: #3a9991; box-shadow: 0 0 0 3px rgba(58, 153, 145, .13); }
+    .field-hint { display: block; margin-top: 6px; color: #82909c; font-size: 11px; }
+    .span-two { grid-column: 1 / -1; }
+    .form-footer {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 18px; margin-top: 22px; padding-top: 19px; border-top: 1px solid #edf1f3;
+    }
+    .form-note { max-width: 430px; color: #718291; font-size: 12px; line-height: 1.55; }
+    .submit-button {
+        min-height: 44px; padding: 0 19px; border: 0; border-radius: 8px;
+        background: #126b69; color: #fff; cursor: pointer;
+        font: inherit; font-size: 13px; font-weight: 700;
+        box-shadow: 0 3px 8px rgba(18, 107, 105, .17);
+    }
+    .submit-button:hover { background: #0c5352; }
+    .source-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: end; }
+    .csv-load-form { display: flex; align-items: end; gap: 10px; }
+    .csv-file-field { min-width: 0; flex: 1; }
+    .csv-file-field label { display: block; margin-bottom: 7px; color: #30495c; font-size: 12px; font-weight: 700; }
+    .csv-file-field input { width: 100%; min-height: 42px; padding: 8px; border: 1px solid #d5e0e6; border-radius: 8px; color: #526879; font: inherit; font-size: 12px; }
+    .source-description { margin: 0 0 17px; color: #718291; font-size: 12px; line-height: 1.6; }
+    .sample-button {
+        min-height: 42px; padding: 0 15px; border: 1px solid #cfe0e1; border-radius: 8px;
+        background: #f5faf9; color: #176b61; cursor: pointer; white-space: nowrap;
+        font: inherit; font-size: 12px; font-weight: 700;
+    }
+    .sample-button:hover { border-color: #9dc8c2; background: #eaf5f3; }
+    .source-message { margin: 14px 0 0; padding: 10px 12px; border: 1px solid #cce5d8; border-radius: 8px; background: #f1faf5; color: #246548; font-size: 12px; line-height: 1.55; }
+    .error-message {
+        margin: 0 0 17px; padding: 12px 14px; border: 1px solid #f1d2c8;
+        border-radius: 8px; background: #fff8f5; color: #984833; font-size: 13px;
+    }
+    .result-panel { border-top: 3px solid #35998b; }
+    .result-panel.high { border-top-color: #c17a36; }
+    .result-top { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; }
+    .result-title h2 { margin: 0 0 6px; font-size: 19px; }
+    .result-title p { margin: 0; color: #718291; font-size: 13px; }
+    .status {
+        padding: 7px 11px; border-radius: 100px;
+        background: #e8f4f1; color: #176b61;
+        font-size: 11px; font-weight: 750; white-space: nowrap;
+    }
+    .status.high { background: #fff1e2; color: #98591e; }
+    .result-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 17px; margin-top: 23px; }
+    .result-card { padding: 18px; border: 1px solid #e5ecef; border-radius: 11px; background: #fbfcfd; }
+    .result-card h3 { margin: 0 0 10px; color: #30495c; font-size: 13px; }
+    .score-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .score-value { color: #193e50; font-size: 29px; font-weight: 750; letter-spacing: -1px; }
+    .score-label { color: #718291; font-size: 11px; text-align: right; }
+    .score-track { height: 7px; margin: 12px 0 9px; overflow: hidden; border-radius: 9px; background: #e8eef1; }
+    .score-fill { height: 100%; border-radius: inherit; background: #32968a; }
+    .high .score-fill { background: #c78a46; }
+    .result-card p { margin: 0; color: #718291; font-size: 12px; line-height: 1.6; }
+    .reason-text { color: #40596b !important; font-size: 13px !important; }
+    .health-card { margin-top: 16px; }
+    .health-card h3 { display: flex; align-items: center; gap: 8px; }
+    .health-card h3:before { color: #16716d; content: "ⓘ"; font-size: 16px; }
+    .health-card p + p { margin-top: 9px; }
+    .safety-note {
+        margin-top: 18px; padding: 14px 16px; border-left: 3px solid #7da8ad;
+        border-radius: 5px; background: #f0f6f7; color: #526b79;
+        font-size: 12px; line-height: 1.65;
+    }
+    .safety-note strong { color: #314f5d; }
+    @media (max-width: 620px) {
+        .panel { padding: 20px 17px; }
+        .fields, .result-grid { grid-template-columns: 1fr; }
+        .source-actions { grid-template-columns: 1fr; }
+        .csv-load-form { align-items: stretch; flex-direction: column; }
+        .sample-button { width: 100%; }
+        .span-two { grid-column: auto; }
+        .form-footer { align-items: stretch; flex-direction: column; }
+        .submit-button { width: 100%; }
+        .result-top { flex-direction: column; }
+    }
+</style>
+
+<section class="assessment" aria-labelledby="page-title">
+    <header class="intro">
+        <span class="eyebrow">Drug safety insights · Research preview</span>
+        <h1 id="page-title">Drug safety assessment</h1>
+        <p>Review the dataset signal for a medicine. Results explain the model's basis and limits—they are not a diagnosis or a substitute for professional advice.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="data-source-title">
+        <div class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">+</span>
+            <div>
+                <h2 id="data-source-title">Load assessment data</h2>
+                <p>Start from a CSV record or try the included example.</p>
+            </div>
+        </div>
+        <p class="source-description">CSV headers should include <strong>UID</strong> or <strong>Drug_Name</strong>; <strong>Condition</strong> is optional. Only the first data row is loaded, and the uploaded file is not saved.</p>
+        <div class="source-actions">
+            <form class="csv-load-form" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="csv-file-field">
+                    <label for="data-file">Choose a CSV file (up to 5 MB)</label>
+                    <input id="data-file" type="file" name="data_file" accept=".csv,text/csv" required>
+                </div>
+                <button class="submit-button" type="submit" name="action" value="load_csv">Load first row</button>
+            </form>
+            <button class="sample-button" id="load-sample" type="button">Use sample data</button>
+        </div>
+        <p class="source-message" id="source-status" role="status" {% if not source_message %}hidden{% endif %}>{{ source_message }}</p>
+    </section>
+
+    <section class="panel" aria-labelledby="form-title">
+        <div class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">⌕</span>
+            <div>
+                <h2 id="form-title">Enter medicine details</h2>
+                <p>Use a drug name, or a UID from the source dataset.</p>
+            </div>
+        </div>
+        {% if form_error %}
+        <div class="error-message" role="alert">{{ form_error }}</div>
+        {% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            <div class="fields">
+                <div class="field">
+                    <label for="uid">Dataset UID <span style="font-weight:400;color:#82909c">(optional)</span></label>
+                    <input id="uid" type="text" name="uid" value="{{ uid }}" placeholder="e.g. vho70jcx" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="drug-name">Drug name <span style="font-weight:400;color:#82909c">(optional if UID matches)</span></label>
+                    <input id="drug-name" type="text" name="Drug_Name" value="{{ drug_name }}" placeholder="e.g. Valsartan" autocomplete="off">
+                </div>
+                <div class="field span-two">
+                    <label for="condition">Condition or other medicines <span style="font-weight:400;color:#82909c">(optional)</span></label>
+                    <input id="condition" type="text" name="Condition1" value="{{ condition1 }}" placeholder="Add context for your own reference">
+                    <span class="field-hint">This field is recorded for context; the current model does not analyze it.</span>
+                </div>
+            </div>
+            <div class="form-footer">
+                <div class="form-note">The result reflects patterns in this project's rating dataset, not verified prescribing guidance.</div>
+                <button class="submit-button" type="submit">Generate assessment <span aria-hidden="true">→</span></button>
+            </div>
+        </form>
+    </section>
+
+    {% if has_result %}
+    <section class="panel result-panel {% if is_high %}high{% endif %}" aria-labelledby="result-title" aria-live="polite">
+        <div class="result-top">
+            <div class="result-title">
+                <h2 id="result-title">Assessment result</h2>
+                <p>{{ drug_name }}{% if condition1 %} · {{ condition1 }}{% endif %}</p>
+            </div>
+            <span class="status {% if is_high %}high{% endif %}">{{ objs }}</span>
+        </div>
+
+        <div class="result-grid">
+            <article class="result-card {% if is_high %}high{% endif %}">
+                <h3>{{ score_label }}</h3>
+                <div class="score-row">
+                    <span class="score-value">{{ score_percent }}%</span>
+                    <span class="score-label">dataset signal</span>
+                </div>
+                <div class="score-track" role="img" aria-label="Dataset signal {{ score_percent }} percent">
+                    <div class="score-fill" style="width: {{ score_percent }}%"></div>
+                </div>
+                <p>{{ score_explanation }}</p>
+            </article>
+            <article class="result-card">
+                <h3>Why this result?</h3>
+                <p class="reason-text">{{ reason }}</p>
+            </article>
+        </div>
+
+        <article class="result-card health-card">
+            <h3>Side effects &amp; health impact</h3>
+            <p>The source dataset includes drug names, conditions, and ratings, but does not list specific side effects or effects on organs or body systems. This assessment therefore cannot identify which side effects may occur or what health issues they could cause.</p>
+            <p>For medicine-specific risks, check the official patient leaflet and speak with a pharmacist or prescriber. Do not start, stop, or change a medicine based on this model output. Seek urgent medical care for a severe or rapidly worsening reaction.</p>
+        </article>
+
+        <aside class="safety-note">
+            <strong>Important:</strong> “High” and “Low” describe this project's historical rating classification only. The percentage is a dataset rating scale or an uncalibrated model score—not the chance that an individual will experience an adverse effect.
+        </aside>
+    </section>
+    {% endif %}
+</section>
+<script>
+    (function () {
+        var sampleButton = document.getElementById('load-sample');
+        if (!sampleButton) return;
+        sampleButton.addEventListener('click', function () {
+            document.getElementById('uid').value = 'vho70jcx';
+            document.getElementById('drug-name').value = 'Valsartan';
+            document.getElementById('condition').value = 'Left Ventricular Dysfunction';
+            var status = document.getElementById('source-status');
+            status.textContent = 'Sample data loaded. Review the fields, then generate an assessment.';
+            status.hidden = false;
+        });
+    }());
+</script>
+{% endblock %}

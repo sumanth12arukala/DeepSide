@@ -1,0 +1,35 @@
+{% extends 'SProvider/design1.html' %}
+{% block researchblock %}
+<section class="admin-page" aria-labelledby="page-title">
+    <header class="page-heading">
+        <span class="page-eyebrow">Assessment activity</span>
+        <h1 id="page-title">Prediction records</h1>
+        <p>Review assessments submitted through the DeepSide user workspace.</p>
+    </header>
+    <div class="metric-grid">
+        <div class="metric-card"><span>Saved assessments</span><strong>{{ list_objects|length }}</strong></div>
+    </div>
+    <section class="surface" aria-label="Prediction record list">
+        {% if list_objects %}
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead><tr><th>Dataset UID</th><th>Drug</th><th>Condition context</th><th>Project classification</th></tr></thead>
+                <tbody>
+                {% for object in list_objects %}
+                    <tr>
+                        <td>{{ object.uid|default:"-" }}</td>
+                        <td><strong>{{ object.Drug_Name|default:"Not provided" }}</strong></td>
+                        <td>{{ object.Condition1|default:"-" }}</td>
+                        <td><span class="pill">{{ object.Prediction }}</span></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">No assessments have been submitted yet.</div>
+        {% endif %}
+    </section>
+    <aside class="notice">These are project classifications from the dataset-based model, not clinical findings or confirmed adverse drug reactions.</aside>
+</section>
+{% endblock %}

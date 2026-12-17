@@ -1,0 +1,31 @@
+{% extends 'SProvider/design1.html' %}
+{% block researchblock %}
+<section class="admin-page" aria-labelledby="page-title">
+    <header class="page-heading">
+        <span class="page-eyebrow">Assessment activity</span>
+        <h1 id="page-title">Prediction breakdown</h1>
+        <p>Distribution of saved high and low classifications across all submitted assessments.</p>
+    </header>
+    <section class="surface" aria-label="Classification distribution">
+        {% if objs %}
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead><tr><th>Project classification</th><th>Share of records</th></tr></thead>
+                <tbody>
+                {% for object in objs %}
+                    <tr>
+                        <td><strong>{{ object.names }}</strong></td>
+                        <td><span class="pill">{{ object.ratio|floatformat:1 }}%</span></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">There are no saved assessments to summarize.</div>
+        {% endif %}
+        <div class="form-actions"><a class="button-secondary" href="{% url 'charts' 'line' %}">Open classification chart</a></div>
+    </section>
+    <aside class="notice">This chart-like breakdown describes the model's labels only. It does not show the probability or incidence of side effects in patients.</aside>
+</section>
+{% endblock %}

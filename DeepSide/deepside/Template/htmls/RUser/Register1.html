@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DeepSide | Create account</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 38px 16px; background: #f3f7f8; color: #172b3a; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+        .register-shell { width: min(790px, 100%); margin: 0 auto; overflow: hidden; border: 1px solid #e2eaf0; border-radius: 17px; background: #fff; box-shadow: 0 14px 40px rgba(27,55,74,.07); }
+        .register-head { padding: 26px 30px 22px; border-bottom: 1px solid #e7edf0; }
+        .brand { display: flex; align-items: center; gap: 11px; color: #172b3a; font-size: 16px; font-weight: 750; }
+        .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; background: #e6f4f2; color: #126b69; font-size: 22px; }
+        .eyebrow { margin-top: 20px; color: #16716d; font-size: 10px; font-weight: 750; letter-spacing: 1px; text-transform: uppercase; }
+        h1 { margin: 6px 0 7px; color: #193449; font-size: 27px; letter-spacing: -.7px; }
+        .register-head p { margin: 0; color: #718291; font-size: 13px; line-height: 1.55; }
+        .register-body { padding: 26px 30px 30px; }
+        .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 16px; }
+        .field label { display: block; margin-bottom: 7px; color: #30495c; font-size: 12px; font-weight: 700; }
+        .field input, .field select, .field textarea { width: 100%; min-height: 43px; padding: 10px 12px; border: 1px solid #d5e0e6; border-radius: 8px; outline: none; background: white; color: #20394c; font: inherit; font-size: 13px; }
+        .field textarea { min-height: 83px; resize: vertical; }
+        .field input:focus, .field select:focus, .field textarea:focus { border-color: #3a9991; box-shadow: 0 0 0 3px rgba(58,153,145,.13); }
+        .span-two { grid-column: 1 / -1; }
+        .success { margin-bottom: 18px; padding: 12px 14px; border: 1px solid #cce5d8; border-radius: 8px; background: #f1faf5; color: #246548; font-size: 13px; }
+        .actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 24px; padding-top: 18px; border-top: 1px solid #edf1f3; }
+        .actions a { color: #4a6575; font-size: 12px; text-decoration: none; }
+        .actions a:hover { color: #126b69; text-decoration: underline; }
+        button { min-height: 43px; padding: 0 18px; border: 0; border-radius: 8px; background: #126b69; color: white; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; }
+        button:hover { background: #0c5352; }
+        @media (max-width: 580px) {
+            body { padding: 16px 10px; }
+            .register-head, .register-body { padding-left: 19px; padding-right: 19px; }
+            .field-grid { grid-template-columns: 1fr; }
+            .span-two { grid-column: auto; }
+            .actions { align-items: stretch; flex-direction: column-reverse; }
+            .actions a { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+<main class="register-shell">
+    <header class="register-head">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">+</span> DeepSide</div>
+        <div class="eyebrow">Create your account</div>
+        <h1>Join the research preview</h1>
+        <p>Enter your details to create a DeepSide user account.</p>
+    </header>
+    <div class="register-body">
+        {% if object %}
+        <div class="success" role="status">{{ object }}</div>
+        {% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            <div class="field-grid">
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input id="username" type="text" name="username" placeholder="Choose a username" autocomplete="username" required>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" name="password" placeholder="Create a password" autocomplete="new-password" required>
+                </div>
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+                <div class="field">
+                    <label for="phoneno">Mobile number</label>
+                    <input id="phoneno" type="tel" name="phoneno" placeholder="Your contact number" autocomplete="tel" required>
+                </div>
+                <div class="field">
+                    <label for="country">Country</label>
+                    <input id="country" type="text" name="country" placeholder="Country" autocomplete="country-name" required>
+                </div>
+                <div class="field">
+                    <label for="state">State or region</label>
+                    <input id="state" type="text" name="state" placeholder="State or region" autocomplete="address-level1" required>
+                </div>
+                <div class="field">
+                    <label for="city">City</label>
+                    <input id="city" type="text" name="city" placeholder="City" autocomplete="address-level2" required>
+                </div>
+                <div class="field">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender">
+                        <option value="">Prefer not to say</option>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="field span-two">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" placeholder="Street address (optional)" autocomplete="street-address"></textarea>
+                </div>
+            </div>
+            <div class="actions">
+                <a href="{% url 'login' %}">Already registered? Sign in</a>
+                <button type="submit" name="submit">Create account</button>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

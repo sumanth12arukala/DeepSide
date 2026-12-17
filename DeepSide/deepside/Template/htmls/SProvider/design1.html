@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DeepSide | Research console</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #172b3a;
+            --muted: #647789;
+            --line: #e2eaf0;
+            --brand: #126b69;
+            --brand-dark: #0c5352;
+            --canvas: #f3f7f8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--canvas);
+            color: var(--ink);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .provider-header { background: #fff; border-bottom: 1px solid var(--line); }
+        .provider-header-inner { width: min(1280px, calc(100% - 40px)); margin: 0 auto; padding: 15px 0 0; }
+        .provider-brand { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; text-decoration: none; }
+        .provider-brand-mark {
+            width: 40px; height: 40px; display: grid; place-items: center;
+            border-radius: 12px; background: #e6f4f2; color: var(--brand);
+            font-size: 22px; font-weight: 750;
+        }
+        .provider-brand-name { color: var(--ink); font-size: 16px; font-weight: 750; letter-spacing: -.3px; }
+        .provider-brand-caption { margin-top: 3px; color: var(--muted); font-size: 11px; }
+        .provider-nav {
+            display: flex; align-items: center; gap: 4px; padding: 0 0 12px;
+            flex-wrap: wrap;
+        }
+        .provider-nav a {
+            padding: 9px 11px; border-radius: 8px; color: #536879;
+            font-size: 12px; font-weight: 650; text-decoration: none; white-space: nowrap;
+            transition: background .15s ease, color .15s ease;
+        }
+        .provider-nav a:hover, .provider-nav a.active { background: #eaf5f3; color: var(--brand-dark); }
+        .provider-nav a.sign-out { margin-left: auto; color: #8a5250; }
+        .provider-nav a.sign-out:hover { background: #fff0ed; color: #93453d; }
+        .mainholder { width: min(1120px, calc(100% - 40px)); min-height: calc(100vh - 125px); margin: 0 auto; padding: 36px 0 60px; }
+        .admin-page { width: 100%; }
+        .page-heading { margin: 0 0 23px; }
+        .page-eyebrow { color: #16716d; font-size: 11px; font-weight: 750; letter-spacing: 1.1px; text-transform: uppercase; }
+        .page-heading h1 { margin: 8px 0 7px; color: #193449; font-size: clamp(25px, 3vw, 32px); letter-spacing: -.8px; }
+        .page-heading p { max-width: 700px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+        .surface { padding: 23px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 8px 26px rgba(27, 55, 74, .04); }
+        .surface + .surface { margin-top: 18px; }
+        .surface-heading { margin: 0 0 15px; color: #263f51; font-size: 15px; font-weight: 730; }
+        .table-scroll { width: 100%; overflow-x: auto; border: 1px solid #e5ecef; border-radius: 10px; }
+        .data-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .data-table th { padding: 12px 14px; background: #f5f8f9; color: #526a79; font-size: 10px; font-weight: 750; letter-spacing: .65px; text-transform: uppercase; white-space: nowrap; }
+        .data-table td { padding: 13px 14px; border-top: 1px solid #edf1f3; color: #40596b; font-size: 13px; vertical-align: top; }
+        .data-table tbody tr:hover { background: #fafcfc; }
+        .empty-state { padding: 32px 18px; color: #718291; font-size: 13px; text-align: center; }
+        .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 13px; margin-bottom: 18px; }
+        .metric-card { padding: 17px; border: 1px solid #e5ecef; border-radius: 10px; background: #fbfcfd; }
+        .metric-card span { display: block; color: #718291; font-size: 11px; }
+        .metric-card strong { display: block; margin-top: 8px; color: #193e50; font-size: 23px; letter-spacing: -.5px; }
+        .chart-layout { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 18px; align-items: start; }
+        .chart-canvas { width: 100%; min-height: 360px; }
+        .chart-controls { display: grid; gap: 8px; }
+        .chart-controls a, .action-link {
+            display: block; padding: 11px 12px; border: 1px solid #e2eaf0; border-radius: 8px;
+            color: #3e5b6d; font-size: 12px; font-weight: 650; text-decoration: none;
+        }
+        .chart-controls a:hover, .action-link:hover { border-color: #b7d8d3; background: #f4faf9; color: var(--brand-dark); }
+        .pill { display: inline-flex; padding: 5px 9px; border-radius: 99px; background: #eaf5f3; color: #176b61; font-size: 11px; font-weight: 700; }
+        .login-shell { width: min(470px, 100%); margin: 30px auto; }
+        .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .field label { display: block; margin: 0 0 7px; color: #30495c; font-size: 12px; font-weight: 700; }
+        .field input, .field select, .field textarea {
+            width: 100%; min-height: 43px; padding: 10px 12px; border: 1px solid #d5e0e6; border-radius: 8px;
+            outline: none; background: #fff; color: #20394c; font: inherit; font-size: 13px;
+        }
+        .field textarea { min-height: 85px; resize: vertical; }
+        .field input:focus, .field select:focus, .field textarea:focus { border-color: #3a9991; box-shadow: 0 0 0 3px rgba(58, 153, 145, .13); }
+        .field-hint { display: block; margin-top: 6px; color: #82909c; font-size: 11px; }
+        .span-two { grid-column: 1 / -1; }
+        .button-primary {
+            min-height: 42px; padding: 0 17px; border: 0; border-radius: 8px;
+            background: var(--brand); color: #fff; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700;
+        }
+        .button-primary:hover { background: var(--brand-dark); }
+        .button-secondary {
+            display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px;
+            border: 1px solid #d5e0e6; border-radius: 8px; background: #fff; color: #40596b;
+            font-size: 12px; font-weight: 650; text-decoration: none;
+        }
+        .button-secondary:hover { background: #f6f9fa; }
+        .form-actions { display: flex; align-items: center; gap: 10px; margin-top: 20px; }
+        .notice { margin-top: 16px; padding: 13px 15px; border-left: 3px solid #7da8ad; border-radius: 5px; background: #f0f6f7; color: #526b79; font-size: 12px; line-height: 1.6; }
+        @media (max-width: 760px) {
+            .provider-header-inner { width: calc(100% - 28px); }
+            .provider-nav { flex-wrap: nowrap; overflow-x: auto; padding: 0 0 12px; scrollbar-width: thin; }
+            .provider-nav a.sign-out { margin-left: 0; }
+            .mainholder { width: calc(100% - 28px); padding: 26px 0 42px; }
+            .chart-layout { grid-template-columns: 1fr; }
+            .chart-canvas { min-height: 290px; }
+        }
+        @media (max-width: 560px) {
+            .surface { padding: 17px; }
+            .field-grid { grid-template-columns: 1fr; }
+            .span-two { grid-column: auto; }
+            .form-actions { align-items: stretch; flex-direction: column; }
+            .form-actions .button-primary, .form-actions .button-secondary { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<header class="provider-header">
+    <div class="provider-header-inner">
+        <a class="provider-brand" href="{% url 'View_Remote_Users' %}">
+            <span class="provider-brand-mark" aria-hidden="true">+</span>
+            <span>
+                <span class="provider-brand-name">DeepSide</span>
+                <span class="provider-brand-caption">Research &amp; service console</span>
+            </span>
+        </a>
+        <nav class="provider-nav" aria-label="Research console navigation">
+            <a class="{% if request.resolver_match.url_name == 'Train_Test_DataSets' %}active{% endif %}" href="{% url 'Train_Test_DataSets' %}">Model evaluation</a>
+            <a class="{% if request.resolver_match.url_name == 'charts1' or request.resolver_match.url_name == 'likeschart' %}active{% endif %}" href="{% url 'charts1' 'line' %}">Accuracy charts</a>
+            <a class="{% if request.resolver_match.url_name == 'View_Predicted_Drug_Side_Effect_Type' %}active{% endif %}" href="{% url 'View_Predicted_Drug_Side_Effect_Type' %}">Prediction records</a>
+            <a class="{% if request.resolver_match.url_name == 'View_Predicted_Drug_Side_Effect_Type_Ratio' %}active{% endif %}" href="{% url 'View_Predicted_Drug_Side_Effect_Type_Ratio' %}">Prediction breakdown</a>
+            <a class="{% if request.resolver_match.url_name == 'charts' %}active{% endif %}" href="{% url 'charts' 'line' %}">Classification chart</a>
+            <a class="{% if request.resolver_match.url_name == 'View_Remote_Users' %}active{% endif %}" href="{% url 'View_Remote_Users' %}">Registered users</a>
+            <a href="{% url 'Download_Predicted_DataSets' %}">Export data</a>
+            <a class="sign-out" href="{% url 'login' %}">Sign out</a>
+        </nav>
+    </div>
+</header>
+<main class="mainholder">
+    {% block researchblock %}{% endblock %}
+</main>
+</body>
+</html>

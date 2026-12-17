@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE and test/tool caches
+.idea/
+.vscode/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local databases and environment files
+*.sqlite3
+*.sqlite
+*.db
+DeepSide/Database/deepside.sql
+.env
+.env.*
+!.env.example
+
+# Temporary and operating-system files
+*.tmp
+*.log
+*.swp
+Thumbs.db
+Desktop.ini
+
+# Local archives and bundled runtimes
+*.zip
+python-64/
+Deepside a deep learning framework for drug side effect prediction-20240131T061426Z-001/

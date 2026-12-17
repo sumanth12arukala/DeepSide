@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DeepSide | Provider sign in</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px 15px; background: #f3f7f8; color: #172b3a; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+        .auth-card { width: min(450px, 100%); padding: 34px; border: 1px solid #e2eaf0; border-radius: 17px; background: #fff; box-shadow: 0 14px 40px rgba(27,55,74,.07); }
+        .brand { display: flex; align-items: center; gap: 11px; color: #172b3a; font-size: 17px; font-weight: 750; }
+        .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: #e6f4f2; color: #126b69; font-size: 22px; }
+        .eyebrow { margin-top: 25px; color: #16716d; font-size: 10px; font-weight: 750; letter-spacing: 1px; text-transform: uppercase; }
+        h1 { margin: 7px 0; color: #193449; font-size: 25px; letter-spacing: -.6px; }
+        .description { margin: 0 0 24px; color: #718291; font-size: 13px; line-height: 1.6; }
+        .field { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 7px; color: #30495c; font-size: 12px; font-weight: 700; }
+        input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #d5e0e6; border-radius: 8px; outline: none; color: #20394c; font: inherit; font-size: 13px; }
+        input:focus { border-color: #3a9991; box-shadow: 0 0 0 3px rgba(58,153,145,.13); }
+        button { width: 100%; height: 44px; margin-top: 5px; border: 0; border-radius: 8px; background: #126b69; color: white; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; }
+        button:hover { background: #0c5352; }
+        .back-link { display: block; margin-top: 17px; color: #4a6575; font-size: 12px; text-align: center; text-decoration: none; }
+        .back-link:hover { color: #126b69; text-decoration: underline; }
+        .access-note { margin-top: 22px; padding-top: 16px; border-top: 1px solid #edf1f3; color: #82909c; font-size: 11px; line-height: 1.55; }
+    </style>
+</head>
+<body>
+<main class="auth-card">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">+</span> DeepSide</div>
+    <div class="eyebrow">Research &amp; service console</div>
+    <h1>Provider sign in</h1>
+    <p class="description">Sign in to review model evaluation, prediction records, and registered accounts.</p>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="field">
+            <label for="username">Username</label>
+            <input id="username" type="text" name="username" placeholder="Provider username" autocomplete="username" required>
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" placeholder="Password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" name="submit1">Sign in to console</button>
+    </form>
+    <a class="back-link" href="{% url 'login' %}">Return to user sign in</a>
+    <div class="access-note">For authorized service-provider use only. Model results are research outputs and should not be treated as clinical guidance.</div>
+</main>
+</body>
+</html>

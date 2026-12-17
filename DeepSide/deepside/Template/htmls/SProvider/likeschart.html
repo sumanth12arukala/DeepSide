@@ -1,0 +1,4 @@
+{% extends 'SProvider/design1.html' %}
+{% block researchblock %}
+{% include 'SProvider/_chart_panel.html' with chart_title="Classifier accuracy" chart_description="Review accuracy values from the held-out model evaluation." route_name="likeschart" chart_type=like_chart %}
+{% endblock %}

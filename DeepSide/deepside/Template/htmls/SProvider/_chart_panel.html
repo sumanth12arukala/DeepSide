@@ -1,0 +1,48 @@
+<section class="admin-page" aria-labelledby="page-title">
+    <header class="page-heading">
+        <span class="page-eyebrow">Analytics</span>
+        <h1 id="page-title">{{ chart_title }}</h1>
+        <p>{{ chart_description }}</p>
+    </header>
+    <section class="surface">
+        <div class="chart-layout">
+            <div>
+                {% if form %}
+                <div id="chartContainer" class="chart-canvas" role="img" aria-label="{{ chart_title }}"></div>
+                {% else %}
+                <div class="empty-state">No data is available for this chart yet.</div>
+                {% endif %}
+            </div>
+            <aside class="chart-controls" aria-label="Chart display options">
+                <h2 class="surface-heading">Display</h2>
+                <a href="{% url route_name 'line' %}">Line chart</a>
+                <a href="{% url route_name 'bar' %}">Bar chart</a>
+                <a href="{% url route_name 'pie' %}">Pie chart</a>
+                <div class="notice">Charts summarize model evaluation or saved project classifications; they are not clinical outcome statistics.</div>
+            </aside>
+        </div>
+    </section>
+</section>
+{% if form %}
+<script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+<script>
+    window.addEventListener("load", function () {
+        var chart = new CanvasJS.Chart("chartContainer", {
+            animationEnabled: true,
+            theme: "light2",
+            backgroundColor: "#ffffff",
+            axisY: { suffix: "%" },
+            data: [{
+                type: "{{ chart_type|default:'line' }}",
+                indexLabel: "{label}: {y}%",
+                dataPoints: [
+                    {% for o in form %}
+                    { y: {{ o.dcount|floatformat:"2" }}, label: "{{ o.names|escapejs }}" }{% if not forloop.last %},{% endif %}
+                    {% endfor %}
+                ]
+            }]
+        });
+        chart.render();
+    });
+</script>
+{% endif %}

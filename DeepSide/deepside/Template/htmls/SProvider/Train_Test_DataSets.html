@@ -1,0 +1,36 @@
+{% extends 'SProvider/design1.html' %}
+{% block researchblock %}
+<section class="admin-page" aria-labelledby="page-title">
+    <header class="page-heading">
+        <span class="page-eyebrow">Model evaluation</span>
+        <h1 id="page-title">Training &amp; test results</h1>
+        <p>Compare the evaluation accuracy recorded for each classifier on the dataset split.</p>
+    </header>
+    <div class="metric-grid">
+        <div class="metric-card"><span>Models evaluated</span><strong>{{ objs|length }}</strong></div>
+        <div class="metric-card"><span>Evaluation basis</span><strong style="font-size:16px;letter-spacing:0">Held-out data</strong></div>
+    </div>
+    <section class="surface" aria-labelledby="results-title">
+        <h2 class="surface-heading" id="results-title">Classifier accuracy</h2>
+        {% if objs %}
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead><tr><th>Model</th><th>Accuracy</th><th>Metric</th></tr></thead>
+                <tbody>
+                {% for object in objs %}
+                    <tr>
+                        <td>{{ object.names }}</td>
+                        <td><span class="pill">{{ object.ratio|floatformat:1 }}%</span></td>
+                        <td>Accuracy on this evaluation split</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">No evaluation results have been recorded yet.</div>
+        {% endif %}
+        <div class="notice">Accuracy summarizes performance on one split of this dataset. It is not a measure of clinical safety or real-world effectiveness.</div>
+    </section>
+</section>
+{% endblock %}

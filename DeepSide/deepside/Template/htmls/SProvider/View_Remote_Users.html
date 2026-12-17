@@ -1,0 +1,38 @@
+{% extends 'SProvider/design1.html' %}
+{% block researchblock %}
+<section class="admin-page" aria-labelledby="page-title">
+    <header class="page-heading">
+        <span class="page-eyebrow">Account administration</span>
+        <h1 id="page-title">Registered users</h1>
+        <p>Account directory for users registered in the DeepSide research preview.</p>
+    </header>
+    <div class="metric-grid">
+        <div class="metric-card"><span>Registered accounts</span><strong>{{ objects|length }}</strong></div>
+    </div>
+    <section class="surface" aria-label="Registered user directory">
+        {% if objects %}
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead>
+                    <tr><th>Username</th><th>Email</th><th>Phone</th><th>Location</th><th>Gender</th><th>Address</th></tr>
+                </thead>
+                <tbody>
+                {% for o in objects %}
+                    <tr>
+                        <td><strong>{{ o.username }}</strong></td>
+                        <td>{{ o.email|default:"-" }}</td>
+                        <td>{{ o.phoneno|default:"-" }}</td>
+                        <td>{% if o.city %}{{ o.city }}{% endif %}{% if o.state %}{% if o.city %}, {% endif %}{{ o.state }}{% endif %}{% if o.country %}{% if o.city or o.state %}, {% endif %}{{ o.country }}{% endif %}</td>
+                        <td>{{ o.gender|default:"-" }}</td>
+                        <td>{{ o.address|default:"-" }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">There are no registered users yet.</div>
+        {% endif %}
+    </section>
+</section>
+{% endblock %}

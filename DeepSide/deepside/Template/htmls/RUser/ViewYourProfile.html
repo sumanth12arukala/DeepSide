@@ -1,0 +1,58 @@
+{% extends 'RUser/design.html' %}
+{% block userblock %}
+<style>
+    .profile-page { width: min(900px, 100%); margin: 0 auto; }
+    .profile-heading { margin-bottom: 22px; }
+    .profile-heading .eyebrow { color: #16716d; font-size: 11px; font-weight: 750; letter-spacing: 1.1px; text-transform: uppercase; }
+    .profile-heading h1 { margin: 8px 0 7px; color: #193449; font-size: clamp(26px, 4vw, 34px); letter-spacing: -.8px; }
+    .profile-heading p { margin: 0; color: #647789; font-size: 14px; line-height: 1.6; }
+    .profile-card { overflow: hidden; border: 1px solid #e2eaf0; border-radius: 15px; background: #fff; box-shadow: 0 8px 26px rgba(27,55,74,.045); }
+    .profile-banner { display: flex; align-items: center; gap: 15px; padding: 22px 25px; border-bottom: 1px solid #e7edf0; }
+    .avatar { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; background: #e6f4f2; color: #126b69; font-size: 21px; font-weight: 750; text-transform: uppercase; }
+    .profile-banner h2 { margin: 0 0 4px; color: #1b3548; font-size: 18px; }
+    .profile-banner p { margin: 0; color: #718291; font-size: 12px; }
+    .details-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .detail { min-height: 78px; padding: 16px 24px; border-bottom: 1px solid #edf1f3; }
+    .detail:nth-child(odd) { border-right: 1px solid #edf1f3; }
+    .detail-label { display: block; margin-bottom: 6px; color: #82909c; font-size: 10px; font-weight: 750; letter-spacing: .7px; text-transform: uppercase; }
+    .detail-value { color: #30495c; font-size: 13px; overflow-wrap: anywhere; }
+    .profile-actions { display: flex; justify-content: flex-end; padding: 18px 24px; }
+    .profile-actions a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 15px; border-radius: 8px; background: #126b69; color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; }
+    .profile-actions a:hover { background: #0c5352; }
+    @media (max-width: 580px) {
+        .profile-banner { padding: 18px; }
+        .details-grid { grid-template-columns: 1fr; }
+        .detail:nth-child(odd) { border-right: 0; }
+        .detail { min-height: 68px; padding: 14px 18px; }
+        .profile-actions { padding: 16px 18px; }
+        .profile-actions a { justify-content: center; width: 100%; }
+    }
+</style>
+
+<section class="profile-page" aria-labelledby="profile-title">
+    <header class="profile-heading">
+        <span class="eyebrow">Account</span>
+        <h1 id="profile-title">Your profile</h1>
+        <p>Review the contact details associated with your DeepSide account.</p>
+    </header>
+    <section class="profile-card">
+        <div class="profile-banner">
+            <div class="avatar" aria-hidden="true">{{ object.username|first }}</div>
+            <div>
+                <h2>{{ object.username }}</h2>
+                <p>DeepSide user account</p>
+            </div>
+        </div>
+        <div class="details-grid">
+            <div class="detail"><span class="detail-label">Email</span><span class="detail-value">{{ object.email|default:"Not provided" }}</span></div>
+            <div class="detail"><span class="detail-label">Mobile number</span><span class="detail-value">{{ object.phoneno|default:"Not provided" }}</span></div>
+            <div class="detail"><span class="detail-label">Gender</span><span class="detail-value">{{ object.gender|default:"Not provided" }}</span></div>
+            <div class="detail"><span class="detail-label">Address</span><span class="detail-value">{{ object.address|default:"Not provided" }}</span></div>
+            <div class="detail"><span class="detail-label">Country</span><span class="detail-value">{{ object.country|default:"Not provided" }}</span></div>
+            <div class="detail"><span class="detail-label">State or region</span><span class="detail-value">{{ object.state|default:"Not provided" }}</span></div>
+            <div class="detail"><span class="detail-label">City</span><span class="detail-value">{{ object.city|default:"Not provided" }}</span></div>
+        </div>
+        <div class="profile-actions"><a href="{% url 'Predict_Drug_Side_Effect_Type' %}">Open assessment <span aria-hidden="true">&nbsp;→</span></a></div>
+    </section>
+</section>
+{% endblock %}
